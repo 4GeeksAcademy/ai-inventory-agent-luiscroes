@@ -1,0 +1,44 @@
+actor,message,tool_call,timestamp
+user,acaban de llegar 30 litros de leche de avena,,2026-12-18T11:55:52+00:00
+agent,{},list_inventory,2026-12-18T11:55:53+00:00
+tool,"{""status"": 200, ""data"": [{""id"": 1, ""name"": ""Arabica coffee beans 1 kg"", ""quantity"": 24.0, ""unit"": ""bags""}, {""id"": 2, ""name"": ""Robusta coffee beans 1 kg"", ""quantity"": 8.0, ""unit"": ""bags""}, {""id"": 3, ""name"": ""Decaf coffee beans 1 kg"", ""quantity"": 6.0, ""unit"": ""bags""}, {""id"": 4, ""name"": ""Oat milk"", ""quantity"": 18.0, ""unit"": ""litres""}, {""id"": 5, ""name"": ""Whole milk"", ""quantity"": 40.0, ""unit"": ""litres""}, {""id"": 6, ""name"": ""Almond milk"", ""quantity"": 9.0, ""unit"": ""litres""}, {""id"": 7, ""name"": ""Paper cups 12 oz"", ""quantity"": 450.0, ""unit"": ""units""}, {""id"": 8, ""name"": ""Cup lids 12 oz"", ""quantity"": 380.0, ""unit"": ""units""}, {""id"": 9, ""name"": ""Vanilla syrup"", ""quantity"": 5.0, ""unit"": ""bottles""}, {""id"": 10, ""name"": ""Caramel syrup"", ""quantity"": 12.0, ""unit"": ""bottles""}, {""id"": 11, ""name"": ""Cane sugar"", ""quantity"": 15.0, ""unit"": ""kg""}, {""id"": 12, ""name"": ""Paper filters"", ""quantity"": 3.0, ""unit"": ""boxes""}]}",list_inventory,2026-12-18T11:55:53+00:00
+agent,"{""delta"":30,""product_id"":4}",update_stock,2026-12-18T11:55:53+00:00
+tool,"{""status"": 200, ""data"": {""id"": 4, ""name"": ""Oat milk"", ""quantity"": 48.0, ""unit"": ""litres""}}",update_stock,2026-12-18T11:55:53+00:00
+agent,"¡Listo! Se añadieron 30 litros de leche de avena.  
+**Oat milk**: 48 litros.",,2026-12-18T11:55:54+00:00
+user,vendimos 12 bolsas de arábica hoy,,2026-12-18T11:56:04+00:00
+agent,"{""delta"":-12,""product_id"":1}",update_stock,2026-12-18T11:56:04+00:00
+tool,"{""status"": 200, ""data"": {""id"": 1, ""name"": ""Arabica coffee beans 1 kg"", ""quantity"": 12.0, ""unit"": ""bags""}}",update_stock,2026-12-18T11:56:04+00:00
+agent,"¡Entendido! Se vendieron 12 bolsas de café arábica.  
+**Arabica coffee beans 1 kg**: 12 bolsas.",,2026-12-18T11:56:05+00:00
+user,¿qué productos están por agotarse?,,2026-12-18T11:56:12+00:00
+agent,"{""threshold"":10}",get_low_stock_alerts,2026-12-18T11:56:13+00:00
+tool,"{""status"": 200, ""data"": {""threshold"": 10.0, ""count"": 5, ""products"": [{""id"": 2, ""name"": ""Robusta coffee beans 1 kg"", ""quantity"": 8.0, ""unit"": ""bags""}, {""id"": 3, ""name"": ""Decaf coffee beans 1 kg"", ""quantity"": 6.0, ""unit"": ""bags""}, {""id"": 6, ""name"": ""Almond milk"", ""quantity"": 9.0, ""unit"": ""litres""}, {""id"": 9, ""name"": ""Vanilla syrup"", ""quantity"": 5.0, ""unit"": ""bottles""}, {""id"": 12, ""name"": ""Paper filters"", ""quantity"": 3.0, ""unit"": ""boxes""}]}}",get_low_stock_alerts,2026-12-18T11:56:13+00:00
+agent,"⚠️ **Productos por agotarse (menos de 10 unidades):**
+
+- **Robusta coffee beans 1 kg** – 8 bolsas  
+- **Decaf coffee beans 1 kg** – 6 bolsas  
+- **Almond milk** – 9 litros  
+- **Vanilla syrup** – 5 botellas  
+- **Paper filters** – 3 cajas  
+
+¿Necesitas reponer alguno?",,2026-12-18T11:56:13+00:00
+user,vendimos 20 cajas de filtros de papel,,2026-12-18T11:56:25+00:00
+agent,"{""delta"":-20,""product_id"":12}",update_stock,2026-12-18T11:56:26+00:00
+tool,"{""status"": 400, ""error"": ""Not enough stock of 'Paper filters': there are 3 boxes, cannot remove 20.0.""}",update_stock,2026-12-18T11:56:26+00:00
+agent,"Lo siento, pero no hay suficiente stock de **Paper filters**.  
+Solo quedan 3 cajas y no puedes vender 20.  
+
+¿Qué te gustaría hacer?  
+- Pedir más filtros para reponer el inventario.  
+- Ajustar la cantidad vendida a 3 cajas (o a la cantidad que tengas).  
+- Otras opciones que necesites.",,2026-12-18T11:56:26+00:00
+user,"add a new product: chai syrup, 4 bottles",,2026-12-18T11:56:35+00:00
+agent,"{""name"":""Chai syrup"",""quantity"":4,""unit"":""bottles""}",add_product,2026-12-18T11:56:35+00:00
+tool,"{""status"": 201, ""data"": {""id"": 13, ""name"": ""Chai syrup"", ""quantity"": 4.0, ""unit"": ""bottles""}}",add_product,2026-12-18T11:56:35+00:00
+agent,"¡Nuevo producto añadido!  
+**Chai syrup** – 4 botellas.",,2026-12-18T11:56:35+00:00
+user,how many bags of decaf do we have?,,2026-12-18T11:56:52+00:00
+agent,{},list_inventory,2026-12-18T11:56:53+00:00
+tool,"{""status"": 200, ""data"": [{""id"": 1, ""name"": ""Arabica coffee beans 1 kg"", ""quantity"": 12.0, ""unit"": ""bags""}, {""id"": 2, ""name"": ""Robusta coffee beans 1 kg"", ""quantity"": 8.0, ""unit"": ""bags""}, {""id"": 3, ""name"": ""Decaf coffee beans 1 kg"", ""quantity"": 6.0, ""unit"": ""bags""}, {""id"": 4, ""name"": ""Oat milk"", ""quantity"": 48.0, ""unit"": ""litres""}, {""id"": 5, ""name"": ""Whole milk"", ""quantity"": 40.0, ""unit"": ""litres""}, {""id"": 6, ""name"": ""Almond milk"", ""quantity"": 9.0, ""unit"": ""litres""}, {""id"": 7, ""name"": ""Paper cups 12 oz"", ""quantity"": 450.0, ""unit"": ""units""}, {""id"": 8, ""name"": ""Cup lids 12 oz"", ""quantity"": 380.0, ""unit"": ""units""}, {""id"": 9, ""name"": ""Vanilla syrup"", ""quantity"": 5.0, ""unit"": ""bottles""}, {""id"": 10, ""name"": ""Caramel syrup"", ""quantity"": 12.0, ""unit"": ""bottles""}, {""id"": 11, ""name"": ""Cane sugar"", ""quantity"": 15.0, ""unit"": ""kg""}, {""id"": 12, ""name"": ""Paper filters"", ""quantity"": 3.0, ""unit"": ""boxes""}, {""id"": 13, ""name"": ""Chai syrup"", ""quantity"": 4.0, ""unit"": ""bottles""}]}",list_inventory,2026-12-18T11:56:53+00:00
+agent,Tenemos **6 bolsas** de café descafeinado.,,2026-12-18T11:56:53+00:00
