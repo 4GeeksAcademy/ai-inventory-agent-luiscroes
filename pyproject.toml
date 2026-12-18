@@ -1,0 +1,22 @@
+[project]
+name = "ai-inventory-agent"
+version = "1.0.0"
+description = "Conversational inventory assistant: FastAPI + a hand-written AI agent loop"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "openai>=1.40",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
